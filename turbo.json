@@ -1,0 +1,23 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["NEXT_PUBLIC_PARTNER_URL"],
+  "tasks": {
+    "tokens": {
+      "inputs": ["tokens.json", "scripts/**"],
+      "outputs": ["src/tokens.css"]
+    },
+    "dev": {
+      "dependsOn": ["^tokens"],
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": ["^tokens", "^build"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "lint": {},
+    "typecheck": {
+      "dependsOn": ["^tokens"]
+    }
+  }
+}
